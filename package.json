@@ -9,6 +9,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "clean": "rimraf dist",
+    "analyze": "npm run build && node dist/batch/analyze-batch.js",
     "prepublishOnly": "npm run clean && npm run build && npm test"
   },
   "keywords": [],
@@ -24,6 +25,9 @@
   },
   "dependencies": {
     "axios": "^1.13.2",
+    "csv-parse": "^6.1.0",
+    "csv-stringify": "^6.6.0",
+    "dotenv": "^17.2.3",
     "zod": "^4.3.5"
   },
   "files": [

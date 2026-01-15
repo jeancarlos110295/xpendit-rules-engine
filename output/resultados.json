@@ -1,0 +1,643 @@
+[
+  {
+    "gasto_id": "g_001",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-10-20",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_002",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
+        "mensaje": "El gasto requiere revision manual"
+      },
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-10-19",
+    "moneda": "USD",
+    "monto": 120,
+    "monto_usd": 120
+  },
+  {
+    "gasto_id": "g_003",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_CATEGORIA_EXCEDIDO",
+        "mensaje": "El gasto excede el limite permitido"
+      }
+    ],
+    "fecha": "2025-10-18",
+    "moneda": "USD",
+    "monto": 160,
+    "monto_usd": 160
+  },
+  {
+    "gasto_id": "g_004",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-17",
+    "moneda": "CLP",
+    "monto": 81000,
+    "monto_usd": 84.61474176834363
+  },
+  {
+    "gasto_id": "g_005",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
+        "mensaje": "El gasto requiere revision manual"
+      }
+    ],
+    "fecha": "2025-10-16",
+    "moneda": "CLP",
+    "monto": 126000,
+    "monto_usd": 131.87227228484412
+  },
+  {
+    "gasto_id": "g_006",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_CATEGORIA_EXCEDIDO",
+        "mensaje": "El gasto excede el limite permitido"
+      }
+    ],
+    "fecha": "2025-10-15",
+    "moneda": "CLP",
+    "monto": 144000,
+    "monto_usd": 150.05939851191096
+  },
+  {
+    "gasto_id": "g_007",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-14",
+    "moneda": "MXN",
+    "monto": 1750,
+    "monto_usd": 94.56077250639596
+  },
+  {
+    "gasto_id": "g_008",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
+        "mensaje": "El gasto requiere revision manual"
+      }
+    ],
+    "fecha": "2025-10-13",
+    "moneda": "MXN",
+    "monto": 2100,
+    "monto_usd": 113.75000284375007
+  },
+  {
+    "gasto_id": "g_009",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_CATEGORIA_EXCEDIDO",
+        "mensaje": "El gasto excede el limite permitido"
+      }
+    ],
+    "fecha": "2025-10-12",
+    "moneda": "MXN",
+    "monto": 3500,
+    "monto_usd": 188.925071938619
+  },
+  {
+    "gasto_id": "g_010",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
+        "mensaje": "El gasto requiere revision manual"
+      }
+    ],
+    "fecha": "2025-10-11",
+    "moneda": "EUR",
+    "monto": 92,
+    "monto_usd": 106.91321784381606
+  },
+  {
+    "gasto_id": "g_011",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-10-20",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_012",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
+        "mensaje": "El gasto requiere revision manual"
+      },
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-10-19",
+    "moneda": "USD",
+    "monto": 120,
+    "monto_usd": 120
+  },
+  {
+    "gasto_id": "g_013",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-18",
+    "moneda": "CLP",
+    "monto": 45000,
+    "monto_usd": 47.00818987130202
+  },
+  {
+    "gasto_id": "g_014",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-17",
+    "moneda": "USD",
+    "monto": 75,
+    "monto_usd": 75
+  },
+  {
+    "gasto_id": "g_015",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-16",
+    "moneda": "USD",
+    "monto": 150,
+    "monto_usd": 150
+  },
+  {
+    "gasto_id": "g_016",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-01",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_017",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-09-23",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_018",
+    "status": "PENDIENTE",
+    "alertas": [],
+    "fecha": "2025-09-22",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_019",
+    "status": "PENDIENTE",
+    "alertas": [],
+    "fecha": "2025-09-01",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_020",
+    "status": "PENDIENTE",
+    "alertas": [],
+    "fecha": "2025-08-24",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_021",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      }
+    ],
+    "fecha": "2025-08-23",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_022",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      }
+    ],
+    "fecha": "2025-08-01",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_023",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      }
+    ],
+    "fecha": "2025-07-15",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_024",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-23",
+    "moneda": "USD",
+    "monto": 50,
+    "monto_usd": 50
+  },
+  {
+    "gasto_id": "g_025",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
+        "mensaje": "El gasto requiere revision manual"
+      },
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-09-15",
+    "moneda": "USD",
+    "monto": 120,
+    "monto_usd": 120
+  },
+  {
+    "gasto_id": "g_026",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_CATEGORIA_EXCEDIDO",
+        "mensaje": "El gasto excede el limite permitido"
+      }
+    ],
+    "fecha": "2025-09-15",
+    "moneda": "USD",
+    "monto": 160,
+    "monto_usd": 160
+  },
+  {
+    "gasto_id": "g_027",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      },
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-08-15",
+    "moneda": "USD",
+    "monto": 80,
+    "monto_usd": 80
+  },
+  {
+    "gasto_id": "g_028",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      },
+      {
+        "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
+        "mensaje": "El gasto requiere revision manual"
+      }
+    ],
+    "fecha": "2025-08-15",
+    "moneda": "USD",
+    "monto": 120,
+    "monto_usd": 120
+  },
+  {
+    "gasto_id": "g_029",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
+        "mensaje": "El gasto requiere revision manual"
+      },
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-09-15",
+    "moneda": "USD",
+    "monto": 120,
+    "monto_usd": 120
+  },
+  {
+    "gasto_id": "g_030",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      },
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-08-15",
+    "moneda": "USD",
+    "monto": 80,
+    "monto_usd": 80
+  },
+  {
+    "gasto_id": "g_031",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "MONTO_NEGATIVO",
+        "mensaje": "Monto negativo detectado."
+      }
+    ],
+    "fecha": "2025-10-20",
+    "moneda": "USD",
+    "monto": -100,
+    "monto_usd": -100
+  },
+  {
+    "gasto_id": "g_032",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "MONTO_NEGATIVO",
+        "mensaje": "Monto negativo detectado."
+      }
+    ],
+    "fecha": "2025-10-19",
+    "moneda": "CLP",
+    "monto": -90000,
+    "monto_usd": -94.5000000378
+  },
+  {
+    "gasto_id": "g_033",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "MONTO_NEGATIVO",
+        "mensaje": "Monto negativo detectado."
+      }
+    ],
+    "fecha": "2025-10-18",
+    "moneda": "USD",
+    "monto": -50,
+    "monto_usd": -50
+  },
+  {
+    "gasto_id": "g_034",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-10-20",
+    "moneda": "USD",
+    "monto": 70,
+    "monto_usd": 70
+  },
+  {
+    "gasto_id": "g_035",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-10-20",
+    "moneda": "USD",
+    "monto": 70,
+    "monto_usd": 70
+  },
+  {
+    "gasto_id": "g_036",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-10-20",
+    "moneda": "USD",
+    "monto": 70,
+    "monto_usd": 70
+  },
+  {
+    "gasto_id": "g_037",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
+        "mensaje": "El gasto requiere revision manual"
+      },
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-09-10",
+    "moneda": "USD",
+    "monto": 150,
+    "monto_usd": 150
+  },
+  {
+    "gasto_id": "g_038",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
+        "mensaje": "El gasto requiere revision manual"
+      },
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-09-10",
+    "moneda": "USD",
+    "monto": 150,
+    "monto_usd": 150
+  },
+  {
+    "gasto_id": "g_039",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-22",
+    "moneda": "USD",
+    "monto": 80,
+    "monto_usd": 80
+  },
+  {
+    "gasto_id": "g_040",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-22",
+    "moneda": "USD",
+    "monto": 60,
+    "monto_usd": 60
+  },
+  {
+    "gasto_id": "g_041",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-22",
+    "moneda": "USD",
+    "monto": 70,
+    "monto_usd": 70
+  },
+  {
+    "gasto_id": "g_042",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-10-21",
+    "moneda": "USD",
+    "monto": 90,
+    "monto_usd": 90
+  },
+  {
+    "gasto_id": "g_043",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-10-21",
+    "moneda": "USD",
+    "monto": 90,
+    "monto_usd": 90
+  },
+  {
+    "gasto_id": "g_044",
+    "status": "PENDIENTE",
+    "alertas": [
+      {
+        "codigo": "DUPLICADO_EXACTO",
+        "mensaje": "Duplicado exacto detectado."
+      }
+    ],
+    "fecha": "2025-10-21",
+    "moneda": "USD",
+    "monto": 90,
+    "monto_usd": 90
+  },
+  {
+    "gasto_id": "g_045",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-20",
+    "moneda": "USD",
+    "monto": 100,
+    "monto_usd": 100
+  },
+  {
+    "gasto_id": "g_046",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-15",
+    "moneda": "USD",
+    "monto": 150,
+    "monto_usd": 150
+  },
+  {
+    "gasto_id": "g_047",
+    "status": "PENDIENTE",
+    "alertas": [],
+    "fecha": "2025-09-15",
+    "moneda": "USD",
+    "monto": 150,
+    "monto_usd": 150
+  },
+  {
+    "gasto_id": "g_048",
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      }
+    ],
+    "fecha": "2025-08-15",
+    "moneda": "USD",
+    "monto": 150,
+    "monto_usd": 150
+  },
+  {
+    "gasto_id": "g_049",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-22",
+    "moneda": "USD",
+    "monto": 300,
+    "monto_usd": 300
+  },
+  {
+    "gasto_id": "g_050",
+    "status": "APROBADO",
+    "alertas": [],
+    "fecha": "2025-10-10",
+    "moneda": "EUR",
+    "monto": 130,
+    "monto_usd": 151.05968368102236
+  }
+]

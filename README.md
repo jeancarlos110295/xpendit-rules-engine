@@ -9,6 +9,8 @@ src/
   adapters/
     clock/
     fx/
+    http/
+    validation/
   core/
     application/
       ports/
@@ -20,6 +22,7 @@ src/
       value-objects/
     validation/
   index.ts
+  batch/
 test/
 ```
 
@@ -157,6 +160,25 @@ Variables de entorno:
 - `OXR_APP_ID` (obligatoria)
 - `OXR_BASE_URL` (opcional)
 - `OXR_TIMEOUT_MS` (opcional)
+
+## Batch analyzer (CSV)
+
+El batch analyzer procesa `data/gastos_historicos.csv` y genera:
+
+- `ANALISIS.md` con resumen, anomalías y métricas FX.
+- `output/resultados.json`
+- `output/resultados.csv`
+
+Ejecución:
+
+```bash
+npm run analyze
+```
+
+Notas:
+
+- La lectura del CSV usa `csv-parse` en streaming.
+- Se cachean tasas FX por fecha (1 request por fecha única).
 
 ## Tests y compilacion
 

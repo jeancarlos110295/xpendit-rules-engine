@@ -57,6 +57,10 @@ export class AdaptadorTipoCambioOpenExchangeRates implements TipoCambioPort {
     return monto * tasaCruzada;
   }
 
+  async obtenerRatesParaFecha(date: string): Promise<OxrResponse> {
+    return this.obtenerRates(date);
+  }
+
   private rateOrThrow(
     rates: Record<string, number>,
     ccy: string,
