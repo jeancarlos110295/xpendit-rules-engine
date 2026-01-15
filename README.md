@@ -2,6 +2,15 @@
 
 Libreria NPM en Node.js + TypeScript para evaluar gastos con reglas de negocio.
 
+## Tecnologias usadas
+
+- Node.js
+- TypeScript (estricto)
+- Jest + ts-jest
+- Zod
+- Axios
+- csv-parse / csv-stringify
+
 ## Estructura de carpetas
 
 ```
@@ -26,6 +35,12 @@ src/
 test/
 ```
 
+## Instalacion
+
+```bash
+npm install
+```
+
 ## Sobre el core (pieza principal)
 
 El core contiene el dominio y la logica de negocio. Ahi se encuentran:
@@ -36,12 +51,6 @@ El core contiene el dominio y la logica de negocio. Ahi se encuentran:
 - Validaciones de entrada con Zod (`validation/`).
 
 Los adapters viven fuera del core para mantenerlo limpio y desacoplado.
-
-## Instalacion
-
-```bash
-npm install xpendit-rules-engine
-```
 
 ## Ejemplo con crearMotorReglas
 
