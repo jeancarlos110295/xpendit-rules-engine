@@ -178,7 +178,11 @@ npm run analyze
 Notas:
 
 - La lectura del CSV usa `csv-parse` en streaming.
-- Se cachean tasas FX por fecha (1 request por fecha única).
+- Se cachean tasas FX por fecha (1 request por fecha unica) para evitar N+1 requests.
+- Se agrupan gastos con `moneda !== "USD"` por fecha unica.
+- Por cada fecha se llama una sola vez al endpoint historico `/historical/YYYY-MM-DD.json`.
+- Las tasas se guardan en un `Map<fecha, rates>` y luego se convierten los gastos en memoria.
+- Las metricas `fxUniqueDatesCount` y `fxRequestsCount` quedan en `ANALISIS.md`.
 
 ## Tests y compilacion
 
