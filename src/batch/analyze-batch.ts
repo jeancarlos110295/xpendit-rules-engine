@@ -12,6 +12,7 @@ import { convertirUSDConCache } from "./fx-cache";
 import { parseGastosCsv } from "./parse-gastos-csv";
 import { generarReporte, type ReporteAnomalias, type ResultadoGasto } from "./report";
 
+// Orquesta el procesamiento batch: CSV -> anomalias -> FX -> reglas -> reporte.
 async function main() {
   const csvPath = path.resolve("data", "gastos_historicos.csv");
   const registros = await parseGastosCsv(csvPath);
@@ -22,6 +23,7 @@ async function main() {
   const fxAdapter = new AdaptadorTipoCambioOpenExchangeRates();
   const { registros: registrosFx, fxStats } = await convertirUSDConCache(registros, fxAdapter);
 
+  // Politica base usada por el batch.
   const politica = {
     moneda_base: "USD",
     limite_antiguedad: { pendiente_dias: 30, rechazado_dias: 60 },
@@ -34,6 +36,7 @@ async function main() {
     ]
   };
 
+  // Tomamos la fecha mas reciente del CSV para evitar sesgos de antiguedad.
   const fechaReferencia = registros.length
     ? registros
         .map((r) => new Date(`${r.gasto.fecha}T00:00:00.000Z`))
@@ -85,6 +88,7 @@ async function main() {
       CodigoAlertaEnum.FX_NO_DISPONIBLE,
       CodigoAlertaEnum.CSV_INVALIDO
     ]);
+    // Escalado minimo: si hay anomalias/FX/CSV, al menos PENDIENTE.
     if (
       status !== EstadoEvaluacionEnum.RECHAZADO &&
       alertas.some((alerta) => alertasCriticas.has(alerta.codigo))

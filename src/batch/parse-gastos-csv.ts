@@ -9,6 +9,7 @@ export type RegistroGastoCsv = {
   raw: Record<string, string>;
 };
 
+// Busca el primer valor no vacio en una lista de columnas candidatas.
 function getValue(row: Record<string, string>, keys: string[]): string | undefined {
   for (const key of keys) {
     if (row[key] !== undefined && row[key] !== "") {
@@ -18,6 +19,7 @@ function getValue(row: Record<string, string>, keys: string[]): string | undefin
   return undefined;
 }
 
+// Normaliza fechas a YYYY-MM-DD (corta hora si existe).
 function normalizarFecha(value?: string): string | undefined {
   if (!value) {
     return undefined;
@@ -25,6 +27,7 @@ function normalizarFecha(value?: string): string | undefined {
   return value.trim().slice(0, 10);
 }
 
+// Convierte monto a number de forma segura.
 function parseMonto(value?: string): number | undefined {
   if (!value) {
     return undefined;
@@ -37,6 +40,7 @@ function parseMonto(value?: string): number | undefined {
   return parsed;
 }
 
+// Lee el CSV en streaming y normaliza campos para el motor.
 export async function parseGastosCsv(path: string): Promise<RegistroGastoCsv[]> {
   const registros: RegistroGastoCsv[] = [];
   let rowIndex = 0;

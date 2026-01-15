@@ -20,12 +20,14 @@ export type FxStats = {
   fxRequestsCount: number;
 };
 
+// Crea directorios si no existen.
 function ensureDir(dir: string) {
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
 }
 
+// Genera ANALISIS.md y salidas JSON/CSV.
 export async function generarReporte(params: {
   resultados: ResultadoGasto[];
   anomalias: ReporteAnomalias;

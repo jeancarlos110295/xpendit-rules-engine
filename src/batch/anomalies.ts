@@ -1,5 +1,6 @@
 import type { RegistroGastoCsv } from "./parse-gastos-csv";
 
+// Devuelve IDs con monto negativo.
 export function detectarMontosNegativos(registros: RegistroGastoCsv[]): Set<string> {
   const negativos = new Set<string>();
   for (const registro of registros) {
@@ -10,6 +11,7 @@ export function detectarMontosNegativos(registros: RegistroGastoCsv[]): Set<stri
   return negativos;
 }
 
+// Agrupa duplicados exactos por fecha|moneda|monto.
 export function detectarDuplicadosExactos(
   registros: RegistroGastoCsv[]
 ): Map<string, string[]> {

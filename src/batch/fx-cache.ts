@@ -17,6 +17,7 @@ type RatesResponse = {
   rates: Record<string, number>;
 };
 
+// Resuelve tasa desde el mapa OXR y valida que exista.
 function rateOrThrow(rates: Record<string, number>, ccy: string, base: string): number {
   if (ccy === base) {
     return 1;
@@ -28,6 +29,7 @@ function rateOrThrow(rates: Record<string, number>, ccy: string, base: string): 
   return value;
 }
 
+// Convierte un monto a USD usando base y rates de OXR.
 function toUSD(monto: number, moneda: string, rates: RatesResponse): number {
   const base = rates.base.toUpperCase();
   const ccy = moneda.toUpperCase();
@@ -37,6 +39,7 @@ function toUSD(monto: number, moneda: string, rates: RatesResponse): number {
   return monto * tasa;
 }
 
+// Convierte a USD y cachea rates por fecha para evitar N+1 requests.
 export async function convertirUSDConCache(
   registros: RegistroGastoCsv[],
   adapter: AdaptadorTipoCambioOpenExchangeRates
