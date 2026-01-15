@@ -61,19 +61,31 @@ export async function parseGastosCsv(path: string): Promise<RegistroGastoCsv[]> 
     const monto = parseMonto(getValue(raw, ["monto", "amount"]));
     const moneda = getValue(raw, ["moneda", "currency"])?.toUpperCase();
     const fecha = normalizarFecha(getValue(raw, ["fecha", "date"]));
-    const categoria = getValue(raw, ["categoria", "category"]);
+    const categoriaRaw = getValue(raw, ["categoria", "category"]);
 
-    const empleadoId = getValue(raw, ["empleado_id", "employee_id", "emp_id"]) ?? `emp_${rowIndex}`;
-    const nombre = getValue(raw, ["nombre", "name"]) ?? "Desconocido";
-    const apellido = getValue(raw, ["apellido", "last_name", "lastName"]) ?? "Desconocido";
-    const costCenter = getValue(raw, ["cost_center", "costCenter"]) ?? "desconocido";
+    const empleadoId =
+      getValue(raw, ["empleado_id", "employee_id", "emp_id"]) ?? `emp_${rowIndex}`;
+    const nombre =
+      getValue(raw, ["empleado_nombre", "nombre", "name"]) ?? "Desconocido";
+    const apellido =
+      getValue(raw, ["empleado_apellido", "apellido", "last_name", "lastName"]) ??
+      "Desconocido";
+    const costCenterRaw = getValue(raw, [
+      "empleado_cost_center",
+      "cost_center",
+      "costCenter",
+      "centro_costo"
+    ]);
+    const costCenter = costCenterRaw
+      ? costCenterRaw.trim().toLowerCase()
+      : "desconocido";
 
     const filaValida =
       id &&
       monto !== undefined &&
       moneda &&
       fecha &&
-      categoria &&
+      categoriaRaw &&
       empleadoId &&
       nombre &&
       apellido &&
@@ -92,7 +104,7 @@ export async function parseGastosCsv(path: string): Promise<RegistroGastoCsv[]> 
         monto: monto ?? 0,
         moneda: moneda ?? "USD",
         fecha: fecha ?? "1970-01-01",
-        categoria: categoria ?? "unknown"
+        categoria: categoriaRaw ? categoriaRaw.trim().toLowerCase() : "unknown"
       },
       empleado: {
         id: empleadoId,

@@ -1,9 +1,9 @@
 # ANALISIS
 
 ## Resumen por estado
-- APROBADO: 15
-- PENDIENTE: 24
-- RECHAZADO: 11
+- APROBADO: 14
+- PENDIENTE: 20
+- RECHAZADO: 16
 
 ## Anomalias
 - Montos negativos: 3

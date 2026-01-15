@@ -71,12 +71,14 @@ describe("ReglaAntiguedad", () => {
     const regla = new ReglaAntiguedad();
     const resultado = await regla.evaluar(buildContext(31));
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.PENDIENTE);
+    expect(resultado?.alertas[0].codigo).toBe(CodigoAlertaEnum.LIMITE_ANTIGUEDAD);
   });
 
   it("pendiente a los 60 dias", async () => {
     const regla = new ReglaAntiguedad();
     const resultado = await regla.evaluar(buildContext(60));
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.PENDIENTE);
+    expect(resultado?.alertas[0].codigo).toBe(CodigoAlertaEnum.LIMITE_ANTIGUEDAD);
   });
 
   it("rechaza a los 61 dias", async () => {

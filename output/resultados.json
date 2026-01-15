@@ -135,8 +135,12 @@
   },
   {
     "gasto_id": "g_011",
-    "status": "PENDIENTE",
+    "status": "RECHAZADO",
     "alertas": [
+      {
+        "codigo": "POLITICA_CENTRO_COSTO",
+        "mensaje": "El C.C. 'core_engineering' no puede reportar 'food'."
+      },
       {
         "codigo": "DUPLICADO_EXACTO",
         "mensaje": "Duplicado exacto detectado."
@@ -149,11 +153,15 @@
   },
   {
     "gasto_id": "g_012",
-    "status": "PENDIENTE",
+    "status": "RECHAZADO",
     "alertas": [
       {
         "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
         "mensaje": "El gasto requiere revision manual"
+      },
+      {
+        "codigo": "POLITICA_CENTRO_COSTO",
+        "mensaje": "El C.C. 'core_engineering' no puede reportar 'food'."
       },
       {
         "codigo": "DUPLICADO_EXACTO",
@@ -167,8 +175,13 @@
   },
   {
     "gasto_id": "g_013",
-    "status": "APROBADO",
-    "alertas": [],
+    "status": "RECHAZADO",
+    "alertas": [
+      {
+        "codigo": "POLITICA_CENTRO_COSTO",
+        "mensaje": "El C.C. 'core_engineering' no puede reportar 'food'."
+      }
+    ],
     "fecha": "2025-10-18",
     "moneda": "CLP",
     "monto": 45000,
@@ -213,7 +226,12 @@
   {
     "gasto_id": "g_018",
     "status": "PENDIENTE",
-    "alertas": [],
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      }
+    ],
     "fecha": "2025-09-22",
     "moneda": "USD",
     "monto": 50,
@@ -222,7 +240,12 @@
   {
     "gasto_id": "g_019",
     "status": "PENDIENTE",
-    "alertas": [],
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      }
+    ],
     "fecha": "2025-09-01",
     "moneda": "USD",
     "monto": 50,
@@ -231,7 +254,12 @@
   {
     "gasto_id": "g_020",
     "status": "PENDIENTE",
-    "alertas": [],
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      }
+    ],
     "fecha": "2025-08-24",
     "moneda": "USD",
     "monto": 50,
@@ -293,6 +321,10 @@
     "status": "PENDIENTE",
     "alertas": [
       {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      },
+      {
         "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
         "mensaje": "El gasto requiere revision manual"
       },
@@ -310,6 +342,10 @@
     "gasto_id": "g_026",
     "status": "RECHAZADO",
     "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      },
       {
         "codigo": "LIMITE_CATEGORIA_EXCEDIDO",
         "mensaje": "El gasto excede el limite permitido"
@@ -358,11 +394,19 @@
   },
   {
     "gasto_id": "g_029",
-    "status": "PENDIENTE",
+    "status": "RECHAZADO",
     "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      },
       {
         "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
         "mensaje": "El gasto requiere revision manual"
+      },
+      {
+        "codigo": "POLITICA_CENTRO_COSTO",
+        "mensaje": "El C.C. 'core_engineering' no puede reportar 'food'."
       },
       {
         "codigo": "DUPLICADO_EXACTO",
@@ -381,6 +425,10 @@
       {
         "codigo": "LIMITE_ANTIGUEDAD",
         "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      },
+      {
+        "codigo": "POLITICA_CENTRO_COSTO",
+        "mensaje": "El C.C. 'core_engineering' no puede reportar 'food'."
       },
       {
         "codigo": "DUPLICADO_EXACTO",
@@ -422,8 +470,12 @@
   },
   {
     "gasto_id": "g_033",
-    "status": "PENDIENTE",
+    "status": "RECHAZADO",
     "alertas": [
+      {
+        "codigo": "POLITICA_CENTRO_COSTO",
+        "mensaje": "El C.C. 'core_engineering' no puede reportar 'food'."
+      },
       {
         "codigo": "MONTO_NEGATIVO",
         "mensaje": "Monto negativo detectado."
@@ -481,6 +533,10 @@
     "status": "PENDIENTE",
     "alertas": [
       {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      },
+      {
         "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
         "mensaje": "El gasto requiere revision manual"
       },
@@ -498,6 +554,10 @@
     "gasto_id": "g_038",
     "status": "PENDIENTE",
     "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      },
       {
         "codigo": "REVISION_REQUERIDA_POR_CATEGORIA",
         "mensaje": "El gasto requiere revision manual"
@@ -602,7 +662,12 @@
   {
     "gasto_id": "g_047",
     "status": "PENDIENTE",
-    "alertas": [],
+    "alertas": [
+      {
+        "codigo": "LIMITE_ANTIGUEDAD",
+        "mensaje": "Gasto excede los 30 dias. Requiere revision."
+      }
+    ],
     "fecha": "2025-09-15",
     "moneda": "USD",
     "monto": 150,

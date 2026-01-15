@@ -28,7 +28,15 @@ export class ReglaAntiguedad implements Regla {
     }
 
     if (daysOld <= rechazado_dias) {
-      return { estado: EstadoEvaluacionEnum.PENDIENTE, alertas: [] };
+      return {
+        estado: EstadoEvaluacionEnum.PENDIENTE,
+        alertas: [
+          {
+            codigo: CodigoAlertaEnum.LIMITE_ANTIGUEDAD,
+            mensaje: "Gasto excede los 30 dias. Requiere revision."
+          }
+        ]
+      };
     }
 
     return {
