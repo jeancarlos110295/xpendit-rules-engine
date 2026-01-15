@@ -52,33 +52,33 @@ function buildContext(monto: number): ContextoRegla {
 }
 
 describe("ReglaLimitesCategoria", () => {
-  it("aprueba en 100", () => {
+  it("aprueba en 100", async () => {
     const regla = new ReglaLimitesCategoria();
-    const resultado = regla.evaluar(buildContext(100));
+    const resultado = await regla.evaluar(buildContext(100));
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.APROBADO);
   });
 
-  it("pendiente en 100.01", () => {
+  it("pendiente en 100.01", async () => {
     const regla = new ReglaLimitesCategoria();
-    const resultado = regla.evaluar(buildContext(100.01));
+    const resultado = await regla.evaluar(buildContext(100.01));
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.PENDIENTE);
     expect(resultado?.alertas[0].codigo).toBe(
       CodigoAlertaEnum.REVISION_REQUERIDA_POR_CATEGORIA
     );
   });
 
-  it("pendiente en 150", () => {
+  it("pendiente en 150", async () => {
     const regla = new ReglaLimitesCategoria();
-    const resultado = regla.evaluar(buildContext(150));
+    const resultado = await regla.evaluar(buildContext(150));
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.PENDIENTE);
     expect(resultado?.alertas[0].codigo).toBe(
       CodigoAlertaEnum.REVISION_REQUERIDA_POR_CATEGORIA
     );
   });
 
-  it("rechaza en 150.01", () => {
+  it("rechaza en 150.01", async () => {
     const regla = new ReglaLimitesCategoria();
-    const resultado = regla.evaluar(buildContext(150.01));
+    const resultado = await regla.evaluar(buildContext(150.01));
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.RECHAZADO);
     expect(resultado?.alertas[0].codigo).toBe(
       CodigoAlertaEnum.LIMITE_CATEGORIA_EXCEDIDO

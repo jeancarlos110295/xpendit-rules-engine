@@ -16,11 +16,11 @@ export class EvaluarGastoCasoUso {
     private readonly deps: DependenciasMotor
   ) {}
 
-  ejecutar(input: {
+  async ejecutar(input: {
     gasto: GastoInput;
     empleado: EmpleadoInput;
     politica: PoliticaInput;
-  }): ResultadoEvaluacion {
+  }): Promise<ResultadoEvaluacion> {
     const gasto = crearGasto(input.gasto);
     const empleado = crearEmpleado(input.empleado);
     const politica = crearPolitica(input.politica);

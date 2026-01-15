@@ -7,7 +7,12 @@ export class AdaptadorTipoCambioMemoria implements TipoCambioPort {
     this.tasas = tasas;
   }
 
-  convertir(monto: number, desde: string, hacia: string, fecha: Date): number {
+  async convertir(
+    monto: number,
+    desde: string,
+    hacia: string,
+    fecha: Date
+  ): Promise<number> {
     if (desde === hacia) {
       return monto;
     }

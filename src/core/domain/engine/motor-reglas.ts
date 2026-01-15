@@ -6,12 +6,13 @@ import type { EvaluacionRegla } from "../rules/evaluacion-regla";
 export class MotorReglas {
   constructor(private readonly reglas: Regla[]) {}
 
-  evaluar(ctx: ContextoRegla): ResultadoEvaluacion {
-    const evaluaciones = this.reglas
-      .map((regla) => regla.evaluar(ctx))
-      .filter(
-        (evaluacion): evaluacion is EvaluacionRegla => evaluacion !== null
-      );
+  async evaluar(ctx: ContextoRegla): Promise<ResultadoEvaluacion> {
+    const evaluacionesRaw = await Promise.all(
+      this.reglas.map((regla) => regla.evaluar(ctx))
+    );
+    const evaluaciones = evaluacionesRaw.filter(
+      (evaluacion): evaluacion is EvaluacionRegla => evaluacion !== null
+    );
 
     const tieneRechazado = evaluaciones.some(
       (evaluacion) => evaluacion.estado === EstadoEvaluacionEnum.RECHAZADO

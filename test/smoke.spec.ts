@@ -1,7 +1,7 @@
 import { AdaptadorTipoCambioMemoria, CodigoAlertaEnum, EstadoEvaluacionEnum, crearMotorReglas, version } from "../src";
 
 describe("prueba de humo", () => {
-  it("evalua usando la API publica", () => {
+  it("evalua usando la API publica", async () => {
     class RelojFijo {
       constructor(private d: Date) {}
       now() {
@@ -25,7 +25,7 @@ describe("prueba de humo", () => {
       tipoCambio: new AdaptadorTipoCambioMemoria({})
     });
 
-    const result = motor.evaluar(
+    const result = await motor.evaluar(
       {
         id: "exp-1",
         monto: 120,

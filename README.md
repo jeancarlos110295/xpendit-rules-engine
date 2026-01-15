@@ -55,7 +55,7 @@ const politica = {
 };
 
 const motor = crearMotorReglas(politica);
-const result = motor.evaluar(
+const result = await motor.evaluar(
   {
     id: "exp-1",
     monto: 120,
@@ -77,7 +77,7 @@ const result = motor.evaluar(
 ```ts
 import { evaluarGasto } from "xpendit-rules-engine";
 
-const result = evaluarGasto({
+const result = await evaluarGasto({
   gasto: {
     id: "exp-2",
     monto: 50,
@@ -145,6 +145,18 @@ Se exportan enums para estados y codigos de alerta:
 ```ts
 import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "xpendit-rules-engine";
 ```
+
+## Tipo de cambio (Open Exchange Rates)
+
+Por defecto, el motor usa `AdaptadorTipoCambioOpenExchangeRates`, que consulta
+la API de Open Exchange Rates en modo historico. El metodo `evaluar` es async
+porque depende de una llamada HTTP.
+
+Variables de entorno:
+
+- `OXR_APP_ID` (obligatoria)
+- `OXR_BASE_URL` (opcional)
+- `OXR_TIMEOUT_MS` (opcional)
 
 ## Tests y compilacion
 

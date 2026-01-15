@@ -7,10 +7,10 @@ import type { Regla } from "../src/core/domain/rules/regla";
 import type { ContextoRegla } from "../src/core/domain/rules/contexto-regla";
 
 describe("Tipado de reglas", () => {
-  it("permite compilar una regla de prueba", () => {
+  it("permite compilar una regla de prueba", async () => {
     const reloj: RelojPort = { now: () => new Date() };
     const tipoCambio: TipoCambioPort = {
-      convertir: (monto) => monto
+      convertir: async (monto) => monto
     };
     const gasto = crearGasto({
       id: "exp-1",
@@ -42,9 +42,9 @@ describe("Tipado de reglas", () => {
     };
 
     const regla: Regla = {
-      evaluar: () => null
+      evaluar: async () => null
     };
 
-    expect(regla.evaluar(ctx)).toBeNull();
+    await expect(regla.evaluar(ctx)).resolves.toBeNull();
   });
 });

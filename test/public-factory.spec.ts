@@ -10,7 +10,7 @@ class RelojFijo implements RelojPort {
 }
 
 describe("crearMotorReglas", () => {
-  it("evalua un gasto usando dependencias provistas", () => {
+  it("evalua un gasto usando dependencias provistas", async () => {
     const reloj = new RelojFijo(new Date(Date.UTC(2024, 1, 1)));
     const tipoCambio = new AdaptadorTipoCambioMemoria({ "USD->USD": 1 });
     const politica = {
@@ -23,7 +23,7 @@ describe("crearMotorReglas", () => {
     };
 
     const motor = crearMotorReglas(politica, { reloj, tipoCambio });
-    const result = motor.evaluar(
+    const result = await motor.evaluar(
       {
         id: "exp-1",
         monto: 120,

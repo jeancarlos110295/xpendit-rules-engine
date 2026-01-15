@@ -16,7 +16,7 @@ class RelojFijo implements RelojPort {
 }
 
 describe("ReglaCategoriaProhibidaCentroCosto", () => {
-  it("rechaza cuando la categoria esta prohibida para el cost center", () => {
+  it("rechaza cuando la categoria esta prohibida para el cost center", async () => {
     const reloj = new RelojFijo(new Date(Date.UTC(2024, 1, 1)));
     const tipoCambio = new AdaptadorTipoCambioMemoria({});
     const gasto = crearGasto({
@@ -51,7 +51,7 @@ describe("ReglaCategoriaProhibidaCentroCosto", () => {
     };
 
     const regla = new ReglaCategoriaProhibidaCentroCosto();
-    const resultado = regla.evaluar(ctx);
+    const resultado = await regla.evaluar(ctx);
 
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.RECHAZADO);
     expect(resultado?.alertas[0].codigo).toBe(CodigoAlertaEnum.POLITICA_CENTRO_COSTO);

@@ -60,37 +60,37 @@ function buildContext(options: {
 }
 
 describe("MotorReglas", () => {
-  it("retorna RECHAZADO si alguna regla rechaza", () => {
+  it("retorna RECHAZADO si alguna regla rechaza", async () => {
     const ctx = buildContext({ daysOld: 31, monto: 200, categoria: "food" });
     const motor = new MotorReglas([
       new ReglaAntiguedad(),
       new ReglaLimitesCategoria()
     ]);
-    const resultado = motor.evaluar(ctx);
+    const resultado = await motor.evaluar(ctx);
 
     expect(resultado.status).toBe(EstadoEvaluacionEnum.RECHAZADO);
   });
 
-  it("retorna APROBADO cuando ReglaAntiguedad aprueba y ninguna otra regla aplica", () => {
+  it("retorna APROBADO cuando ReglaAntiguedad aprueba y ninguna otra regla aplica", async () => {
     const ctx = buildContext({ daysOld: 10, monto: 10, categoria: "travel" });
     const motor = new MotorReglas([
       new ReglaAntiguedad(),
       new ReglaLimitesCategoria()
     ]);
-    const resultado = motor.evaluar(ctx);
+    const resultado = await motor.evaluar(ctx);
 
     expect(resultado.status).toBe(EstadoEvaluacionEnum.APROBADO);
   });
 
-  it("retorna PENDIENTE cuando no aplica ninguna regla", () => {
+  it("retorna PENDIENTE cuando no aplica ninguna regla", async () => {
     const ctx = buildContext({ daysOld: 10, monto: 10, categoria: "travel" });
     const motor = new MotorReglas([]);
-    const resultado = motor.evaluar(ctx);
+    const resultado = await motor.evaluar(ctx);
 
     expect(resultado.status).toBe(EstadoEvaluacionEnum.PENDIENTE);
   });
 
-  it("acumula alertas de todas las reglas", () => {
+  it("acumula alertas de todas las reglas", async () => {
     const ctx = buildContext({
       daysOld: 10,
       monto: 200,
@@ -103,7 +103,7 @@ describe("MotorReglas", () => {
       new ReglaLimitesCategoria(),
       new ReglaCategoriaProhibidaCentroCosto()
     ]);
-    const resultado = motor.evaluar(ctx);
+    const resultado = await motor.evaluar(ctx);
 
     const codigos = resultado.alertas.map((alerta) => alerta.codigo).sort();
     expect(codigos).toEqual([

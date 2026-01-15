@@ -4,13 +4,13 @@ import type { EvaluacionRegla } from "./evaluacion-regla";
 import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "../../public-types";
 
 export class ReglaLimitesCategoria implements Regla {
-  evaluar(ctx: ContextoRegla): EvaluacionRegla | null {
+  async evaluar(ctx: ContextoRegla): Promise<EvaluacionRegla | null> {
     const limites = ctx.politica.limites_por_categoria[ctx.gasto.categoria];
     if (!limites) {
       return null;
     }
 
-    const montoEnBase = ctx.tipoCambio.convertir(
+    const montoEnBase = await ctx.tipoCambio.convertir(
       ctx.gasto.dinero.monto,
       ctx.gasto.dinero.moneda,
       ctx.politica.moneda_base,

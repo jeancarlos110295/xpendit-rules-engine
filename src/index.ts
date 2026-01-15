@@ -28,6 +28,7 @@ export type { TipoCambioPort } from "./core/application/ports/tipo-cambio.port";
 
 export { AdaptadorRelojSistema } from "./adapters/clock/reloj-sistema.adapter";
 export { AdaptadorTipoCambioMemoria } from "./adapters/fx/tipo-cambio-memoria.adapter";
+export { AdaptadorTipoCambioOpenExchangeRates } from "./adapters/tipo-cambio-open-exchange-rates.adapter";
 export {
   empleadoSchema,
   gastoSchema,
@@ -48,16 +49,17 @@ import { ReglaAntiguedad } from "./core/domain/rules/regla-antiguedad";
 import { ReglaCategoriaProhibidaCentroCosto } from "./core/domain/rules/regla-categoria-prohibida-centro-costo";
 import { ReglaLimitesCategoria } from "./core/domain/rules/regla-limites-categoria";
 import { AdaptadorRelojSistema as AdaptadorRelojSistemaPorDefecto } from "./adapters/clock/reloj-sistema.adapter";
-import { AdaptadorTipoCambioMemoria as AdaptadorTipoCambioMemoriaPorDefecto } from "./adapters/fx/tipo-cambio-memoria.adapter";
+import { AdaptadorTipoCambioOpenExchangeRates as AdaptadorTipoCambioOpenExchangeRatesPorDefecto } from "./adapters/tipo-cambio-open-exchange-rates.adapter";
 
 export function crearMotorReglas(
   politica: PoliticaInput,
   deps?: Partial<DependenciasMotor>
 ): {
-  evaluar(gasto: GastoInput, empleado: EmpleadoInput): ResultadoEvaluacion;
+  evaluar(gasto: GastoInput, empleado: EmpleadoInput): Promise<ResultadoEvaluacion>;
 } {
   const reloj = deps?.reloj ?? new AdaptadorRelojSistemaPorDefecto();
-  const tipoCambio = deps?.tipoCambio ?? new AdaptadorTipoCambioMemoriaPorDefecto({});
+  const tipoCambio =
+    deps?.tipoCambio ?? new AdaptadorTipoCambioOpenExchangeRatesPorDefecto();
   const motor = new MotorReglas([
     new ReglaAntiguedad(),
     new ReglaLimitesCategoria(),
@@ -65,7 +67,7 @@ export function crearMotorReglas(
   ]);
 
   return {
-    evaluar(gastoInput: GastoInput, empleadoInput: EmpleadoInput) {
+    async evaluar(gastoInput: GastoInput, empleadoInput: EmpleadoInput) {
       return motor.evaluar({
         gasto: crearGasto(gastoInput),
         empleado: crearEmpleado(empleadoInput),
@@ -77,12 +79,12 @@ export function crearMotorReglas(
   };
 }
 
-export function evaluarGasto(input: {
+export async function evaluarGasto(input: {
   gasto: GastoInput;
   empleado: EmpleadoInput;
   politica: PoliticaInput;
   deps?: Partial<DependenciasMotor>;
-}): ResultadoEvaluacion {
+}): Promise<ResultadoEvaluacion> {
   const motor = crearMotorReglas(input.politica, input.deps);
   return motor.evaluar(input.gasto, input.empleado);
 }

@@ -4,7 +4,7 @@ import type { EvaluacionRegla } from "./evaluacion-regla";
 import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "../../public-types";
 
 export class ReglaCategoriaProhibidaCentroCosto implements Regla {
-  evaluar(ctx: ContextoRegla): EvaluacionRegla | null {
+  async evaluar(ctx: ContextoRegla): Promise<EvaluacionRegla | null> {
     const estaProhibido = ctx.politica.reglas_centro_costo.some(
       (regla) =>
         regla.cost_center === ctx.empleado.cost_center &&

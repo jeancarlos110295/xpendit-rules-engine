@@ -6,7 +6,7 @@ import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "../../public-types";
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 export class ReglaAntiguedad implements Regla {
-  evaluar(ctx: ContextoRegla): EvaluacionRegla | null {
+  async evaluar(ctx: ContextoRegla): Promise<EvaluacionRegla | null> {
     const now = ctx.reloj.now();
     const normalizedNow = new Date(
       Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())

@@ -61,32 +61,32 @@ function buildContext(daysOld: number): ContextoRegla {
 }
 
 describe("ReglaAntiguedad", () => {
-  it("aprueba a los 30 dias", () => {
+  it("aprueba a los 30 dias", async () => {
     const regla = new ReglaAntiguedad();
-    const resultado = regla.evaluar(buildContext(30));
+    const resultado = await regla.evaluar(buildContext(30));
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.APROBADO);
   });
 
-  it("pendiente a los 31 dias", () => {
+  it("pendiente a los 31 dias", async () => {
     const regla = new ReglaAntiguedad();
-    const resultado = regla.evaluar(buildContext(31));
+    const resultado = await regla.evaluar(buildContext(31));
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.PENDIENTE);
   });
 
-  it("pendiente a los 60 dias", () => {
+  it("pendiente a los 60 dias", async () => {
     const regla = new ReglaAntiguedad();
-    const resultado = regla.evaluar(buildContext(60));
+    const resultado = await regla.evaluar(buildContext(60));
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.PENDIENTE);
   });
 
-  it("rechaza a los 61 dias", () => {
+  it("rechaza a los 61 dias", async () => {
     const regla = new ReglaAntiguedad();
-    const resultado = regla.evaluar(buildContext(61));
+    const resultado = await regla.evaluar(buildContext(61));
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.RECHAZADO);
     expect(resultado?.alertas[0].codigo).toBe(CodigoAlertaEnum.LIMITE_ANTIGUEDAD);
   });
 
-  it("usa dias de calendario sin importar la hora", () => {
+  it("usa dias de calendario sin importar la hora", async () => {
     const fixedNow = new Date(Date.UTC(2024, 1, 1, 23, 30, 0));
     const reloj = new RelojFijo(fixedNow);
     const tipoCambio = new AdaptadorTipoCambioMemoria({});
@@ -120,7 +120,7 @@ describe("ReglaAntiguedad", () => {
     };
     const regla = new ReglaAntiguedad();
 
-    const resultado = regla.evaluar(ctx);
+    const resultado = await regla.evaluar(ctx);
 
     expect(resultado?.estado).toBe(EstadoEvaluacionEnum.APROBADO);
   });
