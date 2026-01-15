@@ -11,6 +11,10 @@ export type {
   PoliticaInput,
   ResultadoEvaluacion
 } from "./core/public-types";
+export {
+  CodigoAlertaEnum,
+  EstadoEvaluacionEnum
+} from "./core/public-types";
 
 import type {
   EmpleadoInput,

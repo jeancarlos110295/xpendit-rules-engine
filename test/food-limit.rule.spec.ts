@@ -4,6 +4,7 @@ import { crearEmpleado } from "../src/core/domain/entities/empleado";
 import { crearGasto } from "../src/core/domain/entities/gasto";
 import { crearPolitica } from "../src/core/domain/entities/politica";
 import { ReglaLimitesCategoria } from "../src/core/domain/rules/regla-limites-categoria";
+import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "../src";
 import type { ContextoRegla } from "../src/core/domain/rules/contexto-regla";
 
 class RelojFijo implements RelojPort {
@@ -54,31 +55,33 @@ describe("ReglaLimitesCategoria", () => {
   it("aprueba en 100", () => {
     const regla = new ReglaLimitesCategoria();
     const resultado = regla.evaluar(buildContext(100));
-    expect(resultado?.estado).toBe("APROBADO");
+    expect(resultado?.estado).toBe(EstadoEvaluacionEnum.APROBADO);
   });
 
   it("pendiente en 100.01", () => {
     const regla = new ReglaLimitesCategoria();
     const resultado = regla.evaluar(buildContext(100.01));
-    expect(resultado?.estado).toBe("PENDIENTE");
+    expect(resultado?.estado).toBe(EstadoEvaluacionEnum.PENDIENTE);
     expect(resultado?.alertas[0].codigo).toBe(
-      "REVISION_REQUERIDA_POR_CATEGORIA"
+      CodigoAlertaEnum.REVISION_REQUERIDA_POR_CATEGORIA
     );
   });
 
   it("pendiente en 150", () => {
     const regla = new ReglaLimitesCategoria();
     const resultado = regla.evaluar(buildContext(150));
-    expect(resultado?.estado).toBe("PENDIENTE");
+    expect(resultado?.estado).toBe(EstadoEvaluacionEnum.PENDIENTE);
     expect(resultado?.alertas[0].codigo).toBe(
-      "REVISION_REQUERIDA_POR_CATEGORIA"
+      CodigoAlertaEnum.REVISION_REQUERIDA_POR_CATEGORIA
     );
   });
 
   it("rechaza en 150.01", () => {
     const regla = new ReglaLimitesCategoria();
     const resultado = regla.evaluar(buildContext(150.01));
-    expect(resultado?.estado).toBe("RECHAZADO");
-    expect(resultado?.alertas[0].codigo).toBe("LIMITE_CATEGORIA_EXCEDIDO");
+    expect(resultado?.estado).toBe(EstadoEvaluacionEnum.RECHAZADO);
+    expect(resultado?.alertas[0].codigo).toBe(
+      CodigoAlertaEnum.LIMITE_CATEGORIA_EXCEDIDO
+    );
   });
 });

@@ -1,6 +1,7 @@
 import type { Regla } from "./regla";
 import type { ContextoRegla } from "./contexto-regla";
 import type { EvaluacionRegla } from "./evaluacion-regla";
+import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "../../public-types";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
@@ -23,20 +24,20 @@ export class ReglaAntiguedad implements Regla {
     const { pendiente_dias, rechazado_dias } = ctx.politica.limite_antiguedad;
 
     if (daysOld <= pendiente_dias) {
-      return { estado: "APROBADO", alertas: [] };
+      return { estado: EstadoEvaluacionEnum.APROBADO, alertas: [] };
     }
 
     if (daysOld <= rechazado_dias) {
-      return { estado: "PENDIENTE", alertas: [] };
+      return { estado: EstadoEvaluacionEnum.PENDIENTE, alertas: [] };
     }
 
     return {
-      estado: "RECHAZADO",
+      estado: EstadoEvaluacionEnum.RECHAZADO,
       alertas: [
         {
-          codigo: "ANTIGUEDAD_EXCEDIDA",
+          codigo: CodigoAlertaEnum.LIMITE_ANTIGUEDAD,
           mensaje:
-            "El gasto es mas antiguo que el limite permitido por la politica"
+            "Gasto excede los 30 dias. Requiere revision."
         }
       ]
     };

@@ -1,6 +1,7 @@
 import type { Regla } from "./regla";
 import type { ContextoRegla } from "./contexto-regla";
 import type { EvaluacionRegla } from "./evaluacion-regla";
+import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "../../public-types";
 
 export class ReglaLimitesCategoria implements Regla {
   evaluar(ctx: ContextoRegla): EvaluacionRegla | null {
@@ -18,15 +19,15 @@ export class ReglaLimitesCategoria implements Regla {
     const { aprobado_hasta, pendiente_hasta } = limites;
 
     if (montoEnBase <= aprobado_hasta) {
-      return { estado: "APROBADO", alertas: [] };
+      return { estado: EstadoEvaluacionEnum.APROBADO, alertas: [] };
     }
 
     if (montoEnBase <= pendiente_hasta) {
       return {
-        estado: "PENDIENTE",
+        estado: EstadoEvaluacionEnum.PENDIENTE,
         alertas: [
           {
-            codigo: "REVISION_REQUERIDA_POR_CATEGORIA",
+            codigo: CodigoAlertaEnum.REVISION_REQUERIDA_POR_CATEGORIA,
             mensaje: "El gasto requiere revision manual"
           }
         ]
@@ -34,10 +35,10 @@ export class ReglaLimitesCategoria implements Regla {
     }
 
     return {
-      estado: "RECHAZADO",
+      estado: EstadoEvaluacionEnum.RECHAZADO,
       alertas: [
         {
-          codigo: "LIMITE_CATEGORIA_EXCEDIDO",
+          codigo: CodigoAlertaEnum.LIMITE_CATEGORIA_EXCEDIDO,
           mensaje: "El gasto excede el limite permitido"
         }
       ]

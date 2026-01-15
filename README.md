@@ -138,6 +138,14 @@ const motor = crearMotorReglas(politica, {
 - ReglaCategoriaProhibidaCentroCosto: rechaza categorias prohibidas por centro de costo.
 - Prioridad: si alguna regla rechaza => RECHAZADO; si no, si alguna esta PENDIENTE => PENDIENTE; si no, APROBADO; si ninguna aplica => PENDIENTE.
 
+## Enums publicos
+
+Se exportan enums para estados y codigos de alerta:
+
+```ts
+import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "xpendit-rules-engine";
+```
+
 ## Tests y compilacion
 
 Los tests cubren:

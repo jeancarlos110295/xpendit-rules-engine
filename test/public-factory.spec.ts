@@ -1,5 +1,5 @@
 import type { RelojPort } from "../src";
-import { AdaptadorTipoCambioMemoria, crearMotorReglas } from "../src";
+import { AdaptadorTipoCambioMemoria, CodigoAlertaEnum, EstadoEvaluacionEnum, crearMotorReglas } from "../src";
 
 class RelojFijo implements RelojPort {
   constructor(private readonly fixed: Date) {}
@@ -39,7 +39,7 @@ describe("crearMotorReglas", () => {
       }
     );
 
-    expect(result.estado).toBe("PENDIENTE");
-    expect(result.alertas[0].codigo).toBe("REVISION_REQUERIDA_POR_CATEGORIA");
+    expect(result.status).toBe(EstadoEvaluacionEnum.PENDIENTE);
+    expect(result.alertas[0].codigo).toBe(CodigoAlertaEnum.REVISION_REQUERIDA_POR_CATEGORIA);
   });
 });

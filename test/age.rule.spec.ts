@@ -4,6 +4,7 @@ import { crearEmpleado } from "../src/core/domain/entities/empleado";
 import { crearGasto } from "../src/core/domain/entities/gasto";
 import { crearPolitica } from "../src/core/domain/entities/politica";
 import { ReglaAntiguedad } from "../src/core/domain/rules/regla-antiguedad";
+import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "../src";
 import type { ContextoRegla } from "../src/core/domain/rules/contexto-regla";
 
 class RelojFijo implements RelojPort {
@@ -63,26 +64,26 @@ describe("ReglaAntiguedad", () => {
   it("aprueba a los 30 dias", () => {
     const regla = new ReglaAntiguedad();
     const resultado = regla.evaluar(buildContext(30));
-    expect(resultado?.estado).toBe("APROBADO");
+    expect(resultado?.estado).toBe(EstadoEvaluacionEnum.APROBADO);
   });
 
   it("pendiente a los 31 dias", () => {
     const regla = new ReglaAntiguedad();
     const resultado = regla.evaluar(buildContext(31));
-    expect(resultado?.estado).toBe("PENDIENTE");
+    expect(resultado?.estado).toBe(EstadoEvaluacionEnum.PENDIENTE);
   });
 
   it("pendiente a los 60 dias", () => {
     const regla = new ReglaAntiguedad();
     const resultado = regla.evaluar(buildContext(60));
-    expect(resultado?.estado).toBe("PENDIENTE");
+    expect(resultado?.estado).toBe(EstadoEvaluacionEnum.PENDIENTE);
   });
 
   it("rechaza a los 61 dias", () => {
     const regla = new ReglaAntiguedad();
     const resultado = regla.evaluar(buildContext(61));
-    expect(resultado?.estado).toBe("RECHAZADO");
-    expect(resultado?.alertas[0].codigo).toBe("ANTIGUEDAD_EXCEDIDA");
+    expect(resultado?.estado).toBe(EstadoEvaluacionEnum.RECHAZADO);
+    expect(resultado?.alertas[0].codigo).toBe(CodigoAlertaEnum.LIMITE_ANTIGUEDAD);
   });
 
   it("usa dias de calendario sin importar la hora", () => {
@@ -121,6 +122,6 @@ describe("ReglaAntiguedad", () => {
 
     const resultado = regla.evaluar(ctx);
 
-    expect(resultado?.estado).toBe("APROBADO");
+    expect(resultado?.estado).toBe(EstadoEvaluacionEnum.APROBADO);
   });
 });

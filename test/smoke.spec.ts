@@ -1,4 +1,4 @@
-import { AdaptadorTipoCambioMemoria, crearMotorReglas, version } from "../src";
+import { AdaptadorTipoCambioMemoria, CodigoAlertaEnum, EstadoEvaluacionEnum, crearMotorReglas, version } from "../src";
 
 describe("prueba de humo", () => {
   it("evalua usando la API publica", () => {
@@ -41,11 +41,11 @@ describe("prueba de humo", () => {
       }
     );
 
-    expect(result.gastoId).toBe("exp-1");
-    expect(result.estado).toBe("PENDIENTE");
+    expect(result.gasto_id).toBe("exp-1");
+    expect(result.status).toBe(EstadoEvaluacionEnum.PENDIENTE);
     expect(
       result.alertas.some(
-        (alerta) => alerta.codigo === "REVISION_REQUERIDA_POR_CATEGORIA"
+        (alerta) => alerta.codigo === CodigoAlertaEnum.REVISION_REQUERIDA_POR_CATEGORIA
       )
     ).toBe(true);
     expect(version).toBe("0.0.1");

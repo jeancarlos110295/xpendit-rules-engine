@@ -1,4 +1,4 @@
-import type { ResultadoEvaluacion } from "../../public-types";
+import { EstadoEvaluacionEnum, type ResultadoEvaluacion } from "../../public-types";
 import type { Regla } from "../rules/regla";
 import type { ContextoRegla } from "../rules/contexto-regla";
 import type { EvaluacionRegla } from "../rules/evaluacion-regla";
@@ -14,28 +14,28 @@ export class MotorReglas {
       );
 
     const tieneRechazado = evaluaciones.some(
-      (evaluacion) => evaluacion.estado === "RECHAZADO"
+      (evaluacion) => evaluacion.estado === EstadoEvaluacionEnum.RECHAZADO
     );
     const tienePendiente = evaluaciones.some(
-      (evaluacion) => evaluacion.estado === "PENDIENTE"
+      (evaluacion) => evaluacion.estado === EstadoEvaluacionEnum.PENDIENTE
     );
     const tieneAprobado = evaluaciones.some(
-      (evaluacion) => evaluacion.estado === "APROBADO"
+      (evaluacion) => evaluacion.estado === EstadoEvaluacionEnum.APROBADO
     );
 
     const estado = tieneRechazado
-      ? "RECHAZADO"
+      ? EstadoEvaluacionEnum.RECHAZADO
       : tienePendiente
-      ? "PENDIENTE"
+      ? EstadoEvaluacionEnum.PENDIENTE
       : tieneAprobado
-      ? "APROBADO"
-      : "PENDIENTE";
+      ? EstadoEvaluacionEnum.APROBADO
+      : EstadoEvaluacionEnum.PENDIENTE;
 
     const alertas = evaluaciones.flatMap((evaluacion) => evaluacion.alertas);
 
     return {
-      gastoId: ctx.gasto.id,
-      estado,
+      gasto_id: ctx.gasto.id,
+      status: estado,
       alertas
     };
   }

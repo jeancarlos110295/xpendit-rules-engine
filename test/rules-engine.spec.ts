@@ -8,6 +8,7 @@ import { ReglaCategoriaProhibidaCentroCosto } from "../src/core/domain/rules/reg
 import { ReglaAntiguedad } from "../src/core/domain/rules/regla-antiguedad";
 import { ReglaLimitesCategoria } from "../src/core/domain/rules/regla-limites-categoria";
 import type { ContextoRegla } from "../src/core/domain/rules/contexto-regla";
+import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "../src";
 
 class RelojFijo implements RelojPort {
   constructor(private readonly fixed: Date) {}
@@ -67,7 +68,7 @@ describe("MotorReglas", () => {
     ]);
     const resultado = motor.evaluar(ctx);
 
-    expect(resultado.estado).toBe("RECHAZADO");
+    expect(resultado.status).toBe(EstadoEvaluacionEnum.RECHAZADO);
   });
 
   it("retorna APROBADO cuando ReglaAntiguedad aprueba y ninguna otra regla aplica", () => {
@@ -78,7 +79,7 @@ describe("MotorReglas", () => {
     ]);
     const resultado = motor.evaluar(ctx);
 
-    expect(resultado.estado).toBe("APROBADO");
+    expect(resultado.status).toBe(EstadoEvaluacionEnum.APROBADO);
   });
 
   it("retorna PENDIENTE cuando no aplica ninguna regla", () => {
@@ -86,7 +87,7 @@ describe("MotorReglas", () => {
     const motor = new MotorReglas([]);
     const resultado = motor.evaluar(ctx);
 
-    expect(resultado.estado).toBe("PENDIENTE");
+    expect(resultado.status).toBe(EstadoEvaluacionEnum.PENDIENTE);
   });
 
   it("acumula alertas de todas las reglas", () => {
@@ -106,8 +107,8 @@ describe("MotorReglas", () => {
 
     const codigos = resultado.alertas.map((alerta) => alerta.codigo).sort();
     expect(codigos).toEqual([
-      "CATEGORIA_PROHIBIDA_POR_CENTRO_COSTO",
-      "LIMITE_CATEGORIA_EXCEDIDO"
+      CodigoAlertaEnum.LIMITE_CATEGORIA_EXCEDIDO,
+      CodigoAlertaEnum.POLITICA_CENTRO_COSTO
     ]);
   });
 });

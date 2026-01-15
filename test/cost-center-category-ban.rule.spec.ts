@@ -4,6 +4,7 @@ import { crearEmpleado } from "../src/core/domain/entities/empleado";
 import { crearGasto } from "../src/core/domain/entities/gasto";
 import { crearPolitica } from "../src/core/domain/entities/politica";
 import { ReglaCategoriaProhibidaCentroCosto } from "../src/core/domain/rules/regla-categoria-prohibida-centro-costo";
+import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "../src";
 import type { ContextoRegla } from "../src/core/domain/rules/contexto-regla";
 
 class RelojFijo implements RelojPort {
@@ -52,9 +53,7 @@ describe("ReglaCategoriaProhibidaCentroCosto", () => {
     const regla = new ReglaCategoriaProhibidaCentroCosto();
     const resultado = regla.evaluar(ctx);
 
-    expect(resultado?.estado).toBe("RECHAZADO");
-    expect(resultado?.alertas[0].codigo).toBe(
-      "CATEGORIA_PROHIBIDA_POR_CENTRO_COSTO"
-    );
+    expect(resultado?.estado).toBe(EstadoEvaluacionEnum.RECHAZADO);
+    expect(resultado?.alertas[0].codigo).toBe(CodigoAlertaEnum.POLITICA_CENTRO_COSTO);
   });
 });

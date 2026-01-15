@@ -1,6 +1,7 @@
 import type { Regla } from "./regla";
 import type { ContextoRegla } from "./contexto-regla";
 import type { EvaluacionRegla } from "./evaluacion-regla";
+import { CodigoAlertaEnum, EstadoEvaluacionEnum } from "../../public-types";
 
 export class ReglaCategoriaProhibidaCentroCosto implements Regla {
   evaluar(ctx: ContextoRegla): EvaluacionRegla | null {
@@ -15,11 +16,11 @@ export class ReglaCategoriaProhibidaCentroCosto implements Regla {
     }
 
     return {
-      estado: "RECHAZADO",
+      estado: EstadoEvaluacionEnum.RECHAZADO,
       alertas: [
         {
-          codigo: "CATEGORIA_PROHIBIDA_POR_CENTRO_COSTO",
-          mensaje: "La categoria no esta permitida para este centro de costos"
+          codigo: CodigoAlertaEnum.POLITICA_CENTRO_COSTO,
+          mensaje: `El C.C. '${ctx.empleado.cost_center}' no puede reportar '${ctx.gasto.categoria}'.`
         }
       ]
     };

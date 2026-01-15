@@ -30,15 +30,28 @@ export interface PoliticaInput {
   }[];
 }
 
-export type EstadoEvaluacion = "APROBADO" | "PENDIENTE" | "RECHAZADO";
+export enum EstadoEvaluacionEnum {
+  APROBADO = "APROBADO",
+  PENDIENTE = "PENDIENTE",
+  RECHAZADO = "RECHAZADO"
+}
+
+export type EstadoEvaluacion = EstadoEvaluacionEnum;
+
+export enum CodigoAlertaEnum {
+  LIMITE_ANTIGUEDAD = "LIMITE_ANTIGUEDAD",
+  REVISION_REQUERIDA_POR_CATEGORIA = "REVISION_REQUERIDA_POR_CATEGORIA",
+  LIMITE_CATEGORIA_EXCEDIDO = "LIMITE_CATEGORIA_EXCEDIDO",
+  POLITICA_CENTRO_COSTO = "POLITICA_CENTRO_COSTO"
+}
 
 export interface Alerta {
-  codigo: string;
+  codigo: CodigoAlertaEnum;
   mensaje: string;
 }
 
 export interface ResultadoEvaluacion {
-  gastoId: string;
-  estado: EstadoEvaluacion;
+  gasto_id: string;
+  status: EstadoEvaluacion;
   alertas: Alerta[];
 }
